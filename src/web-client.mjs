@@ -84,6 +84,7 @@ export function client(boot) {
 		model_openai: [["path", { "stroke-width": 1.92, d: "M9.15 13.65L9.15 6.81A4.28 4.28 0 0 1 17.53 5.63M9.15 10.35L15.07 6.94A4.28 4.28 0 0 1 20.28 13.61M12 8.71L17.92 12.13A4.28 4.28 0 0 1 14.75 19.98M14.85 10.35L14.85 17.19A4.28 4.28 0 0 1 6.47 18.37M14.85 13.65L8.93 17.06A4.28 4.28 0 0 1 3.72 10.39M12 15.29L6.08 11.87A4.28 4.28 0 0 1 9.25 4.02" }]],
 		model_claude: [["circle", { cx: 12, cy: 12, r: 2.55, fill: "currentColor", stroke: "none" }], ["path", { "stroke-width": 2.05, d: "M12 10.3L12 1.3M12.82 10.51L16.22 4.39M13.44 11.1L20.9 6.44M13.7 11.91L20.49 11.56M13.53 12.75L21.53 16.65M12.93 13.43L16.79 19.38M12.06 13.7L12.37 22.69M11.2 13.5L7.96 19.59M10.57 12.93L3.19 17.72M10.3 12.06L3.31 12.3M10.5 11.2L2.82 7.12M11.12 10.54L7.57 4.63" }]],
 		model_grok: [["path", { "stroke-width": 2.22, d: "M5.36 16.65A8.1 8.1 0 0 1 16.41 5.21M18.64 7.35A8.1 8.1 0 0 1 7.59 18.79" }], ["path", { fill: "currentColor", stroke: "none", d: "M2.1 21.9L11.02 11.22 21.9 2.1 12.98 12.78Z" }]],
+		model_kimi: [["path", { d: "M20.5 15.2A8.4 8.4 0 0 1 8.8 3.5 8.4 8.4 0 1 0 20.5 15.2Z" }], ["circle", { cx: 17.8, cy: 6.2, r: 1.1 }]],
 		model_deepseek: [["path", { "fill-rule": "evenodd", fill: "currentColor", stroke: "none", d: "M8.47 9.83C10.63 5.27 15.99 3.68 20.32 5.73C23.29 7.21 23.74 10.75 21.92 13.71C19.64 17.36 14.62 18.73 10.29 17.13C7.1 15.88 4.93 13.25 4.13 10.06C2.77 10.97 1.4 11.2 0.6 10.52C1.28 8.69 2.65 7.55 4.13 7.33C3.22 5.73 2.99 4.13 3.56 2.88C5.27 3.56 6.3 5.16 6.41 7.1C6.53 8.69 7.33 9.95 8.47 9.83ZM14.39 16.45C13.48 19.41 11.43 21.01 9.49 21.12C10.4 19.18 11.2 17.59 11.66 15.99ZM9.93 13.68L10.82 14.36L11.78 14.93L12.79 15.36L13.85 15.66L14.93 15.82L16.03 15.83L17.12 15.69L18.19 15.41L19.23 14.98L20.22 14.43L21.16 13.75L22.04 12.95L21.79 12.64L20.81 13.22L19.83 13.68L18.85 14.03L17.88 14.29L16.91 14.46L15.95 14.55L15 14.56L14.05 14.49L13.09 14.34L12.12 14.09L11.16 13.74L10.2 13.29ZM18.73 8.01a1.14 1.14 0 1 0 0 2.28 1.14 1.14 0 0 0 0 -2.28Z" }]],
 		model_generic: [["polyline", { points: "4.2 6.8 10.6 12 4.2 17.2", "stroke-width": 2.6 }], ["line", { x1: 12.6, y1: 17.2, x2: 20, y2: 17.2, "stroke-width": 2.6 }]],
 		alert: [["path", { d: "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" }], ["path", { d: "M12 9v4M12 17h.01" }]],
@@ -189,12 +190,13 @@ export function client(boot) {
 			h("source", { media: "(prefers-color-scheme: dark)", srcset: pair.dark }),
 			h("img", { src: pair.light, alt: "" }),
 		);
-	const MODEL_BUILTINS = new Set(["gemini", "openai", "claude", "grok", "deepseek"]);
+	const MODEL_BUILTINS = new Set(["gemini", "openai", "claude", "grok", "deepseek", "kimi"]);
 	const MODEL_RULES = [
 		["gemini", /gemini|gemma|imagen|veo|learnlm/i],
 		["claude", /claude|anthropic/i],
 		["grok", /grok|\bx\.ai\b|\bxai\b/i],
 		["deepseek", /deepseek/i],
+		["kimi", /kimi|moonshot/i],
 		["openai", /\bgpt|chatgpt|openai|\bo[134](?:[-_]|$)|dall-e/i],
 	];
 	const resolveModelKey = (item, config) => {
@@ -540,6 +542,7 @@ export function client(boot) {
 		if (item.custom) return customCard(item);
 		const rows = [providerRow()];
 		if (item.missing) return group("对话模型", rows, "这个服务商已经删除了，请重新选一家。", MODEL_HINT);
+		if (item.id === "kimi") rows.push(textRow({ title: "API 地址", name: "KimiURL", placeholder: "https://api.moonshot.cn/v1" }));
 		if (item.relay) {
 			rows.push(textRow({ title: "地址", name: "RelayURL", placeholder: "https://example.com/v1" }));
 			rows.push(
@@ -562,7 +565,8 @@ export function client(boot) {
 		}
 		rows.push(textRow({ title: "模型", name: modelName(item), placeholder: item.model || "必填", after: linkButton("选择", () => pickModel("chat")) }));
 		rows.push(secretRow("密钥", item), clearKeyRow(item, "model"));
-		return group("对话模型", rows, item.relay ? "自己搭的中转不需要密钥时，密钥可以留空。\n地址写到 /v1 为止，只写域名会自动补上 /v1。" : "密钥在服务商的开发者平台创建。\n网页版订阅的登录用不了。", MODEL_HINT);
+		const note = item.relay ? "自己搭的中转不需要密钥时，密钥可以留空。\n地址写到 /v1 为止，只写域名会自动补上 /v1。" : item.id === "kimi" ? "使用 Kimi API 开放平台的 API Key；会员订阅和 Kimi Code 的密钥不能代用。\nAPI Key 和 API 地址需要属于同一区域。" : "密钥在服务商的开发者平台创建。\n网页版订阅的登录用不了。";
+		return group("对话模型", rows, note, MODEL_HINT);
 	};
 
 	const testCard = () =>

@@ -1,8 +1,8 @@
 name: 'Siri 大模型'
 desc: '把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。支持 Grok / Claude / ChatGPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。密钥和模型名可以在覆写参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。状态看首页的磁贴。'
 author: 'baby'
-homepage: 'https://github.com/SirilLM/siri-llm'
-icon: 'https://raw.githubusercontent.com/SirilLM/siri-llm/main/icons/siri-llm.png'
+homepage: 'https://github.com/qljsyph/siri-llm'
+icon: 'https://raw.githubusercontent.com/qljsyph/siri-llm/main/icons/siri-llm.png'
 category: 'AI'
 date: '2026-12-17'
 version: '1.7.0'
@@ -24,6 +24,8 @@ arguments:
         label: 'Gemini（Google）'
       - value: 'deepseek'
         label: 'DeepSeek'
+      - value: 'kimi'
+        label: 'Kimi（月之暗面）'
       - value: 'relay'
         label: '普通中转（OpenAI 兼容）'
   GrokKey:
@@ -71,6 +73,20 @@ arguments:
     title: '[DeepSeek] 模型名称'
     description: '改成你的账号能用的模型。'
     default: 'deepseek-flash'
+  KimiKey:
+    type: input
+    title: '[Kimi] 密钥'
+    description: '在官方开发者平台创建，网页版的订阅登录不能用。'
+  KimiModel:
+    type: input
+    title: '[Kimi] 模型名称'
+    description: '改成你的账号能用的模型。'
+    default: 'kimi-k3'
+  KimiURL:
+    type: input
+    title: '[Kimi] 接口地址'
+    description: '默认是中国大陆 API；按 API Key 所属区域可改成对应地址。API 地址和密钥要来自同一个区域。'
+    default: 'https://api.moonshot.cn/v1'
   RelayURL:
     type: input
     title: '[中转] 地址'
@@ -188,12 +204,12 @@ http:
       require-body: true
       max-size: 4194304
       timeout: 120
-      argument: '{"Provider":${args.Provider|json},"GrokKey":${args.GrokKey|json},"GrokModel":${args.GrokModel|json},"ClaudeKey":${args.ClaudeKey|json},"ClaudeModel":${args.ClaudeModel|json},"OpenAIKey":${args.OpenAIKey|json},"OpenAIModel":${args.OpenAIModel|json},"GeminiKey":${args.GeminiKey|json},"GeminiModel":${args.GeminiModel|json},"DeepSeekKey":${args.DeepSeekKey|json},"DeepSeekModel":${args.DeepSeekModel|json},"RelayURL":${args.RelayURL|json},"RelayKey":${args.RelayKey|json},"RelayModel":${args.RelayModel|json},"RelayFormat":${args.RelayFormat|json},"WebSearch":${args.WebSearch|json},"ImageProvider":${args.ImageProvider|json},"ImageModel":${args.ImageModel|json},"SystemPrompt":${args.SystemPrompt|json},"ComposePrompt":${args.ComposePrompt|json},"VisionPrompt":${args.VisionPrompt|json},"MaxTokens":${args.MaxTokens|json},"Timeout":${args.Timeout|json},"Policy":${args.Policy|json},"AccountText":${args.AccountText|json},"EnableChat":${args.EnableChat|json},"EnableCompose":${args.EnableCompose|json},"EnableVision":${args.EnableVision|json},"EnableAccount":${args.EnableAccount|json},"LogLevel":${args.LogLevel|json}}'
+      argument: '{"Provider":${args.Provider|json},"GrokKey":${args.GrokKey|json},"GrokModel":${args.GrokModel|json},"ClaudeKey":${args.ClaudeKey|json},"ClaudeModel":${args.ClaudeModel|json},"OpenAIKey":${args.OpenAIKey|json},"OpenAIModel":${args.OpenAIModel|json},"GeminiKey":${args.GeminiKey|json},"GeminiModel":${args.GeminiModel|json},"DeepSeekKey":${args.DeepSeekKey|json},"DeepSeekModel":${args.DeepSeekModel|json},"KimiKey":${args.KimiKey|json},"KimiModel":${args.KimiModel|json},"KimiURL":${args.KimiURL|json},"RelayURL":${args.RelayURL|json},"RelayKey":${args.RelayKey|json},"RelayModel":${args.RelayModel|json},"RelayFormat":${args.RelayFormat|json},"WebSearch":${args.WebSearch|json},"ImageProvider":${args.ImageProvider|json},"ImageModel":${args.ImageModel|json},"SystemPrompt":${args.SystemPrompt|json},"ComposePrompt":${args.ComposePrompt|json},"VisionPrompt":${args.VisionPrompt|json},"MaxTokens":${args.MaxTokens|json},"Timeout":${args.Timeout|json},"Policy":${args.Policy|json},"AccountText":${args.AccountText|json},"EnableChat":${args.EnableChat|json},"EnableCompose":${args.EnableCompose|json},"EnableVision":${args.EnableVision|json},"EnableAccount":${args.EnableAccount|json},"LogLevel":${args.LogLevel|json}}'
     - match: '^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$'
       name: SiriLLM.account
       type: request
       timeout: 30
-      argument: '{"Provider":${args.Provider|json},"GrokKey":${args.GrokKey|json},"GrokModel":${args.GrokModel|json},"ClaudeKey":${args.ClaudeKey|json},"ClaudeModel":${args.ClaudeModel|json},"OpenAIKey":${args.OpenAIKey|json},"OpenAIModel":${args.OpenAIModel|json},"GeminiKey":${args.GeminiKey|json},"GeminiModel":${args.GeminiModel|json},"DeepSeekKey":${args.DeepSeekKey|json},"DeepSeekModel":${args.DeepSeekModel|json},"RelayURL":${args.RelayURL|json},"RelayKey":${args.RelayKey|json},"RelayModel":${args.RelayModel|json},"RelayFormat":${args.RelayFormat|json},"WebSearch":${args.WebSearch|json},"ImageProvider":${args.ImageProvider|json},"ImageModel":${args.ImageModel|json},"SystemPrompt":${args.SystemPrompt|json},"ComposePrompt":${args.ComposePrompt|json},"VisionPrompt":${args.VisionPrompt|json},"MaxTokens":${args.MaxTokens|json},"Timeout":${args.Timeout|json},"Policy":${args.Policy|json},"AccountText":${args.AccountText|json},"EnableChat":${args.EnableChat|json},"EnableCompose":${args.EnableCompose|json},"EnableVision":${args.EnableVision|json},"EnableAccount":${args.EnableAccount|json},"LogLevel":${args.LogLevel|json}}'
+      argument: '{"Provider":${args.Provider|json},"GrokKey":${args.GrokKey|json},"GrokModel":${args.GrokModel|json},"ClaudeKey":${args.ClaudeKey|json},"ClaudeModel":${args.ClaudeModel|json},"OpenAIKey":${args.OpenAIKey|json},"OpenAIModel":${args.OpenAIModel|json},"GeminiKey":${args.GeminiKey|json},"GeminiModel":${args.GeminiModel|json},"DeepSeekKey":${args.DeepSeekKey|json},"DeepSeekModel":${args.DeepSeekModel|json},"KimiKey":${args.KimiKey|json},"KimiModel":${args.KimiModel|json},"KimiURL":${args.KimiURL|json},"RelayURL":${args.RelayURL|json},"RelayKey":${args.RelayKey|json},"RelayModel":${args.RelayModel|json},"RelayFormat":${args.RelayFormat|json},"WebSearch":${args.WebSearch|json},"ImageProvider":${args.ImageProvider|json},"ImageModel":${args.ImageModel|json},"SystemPrompt":${args.SystemPrompt|json},"ComposePrompt":${args.ComposePrompt|json},"VisionPrompt":${args.VisionPrompt|json},"MaxTokens":${args.MaxTokens|json},"Timeout":${args.Timeout|json},"Policy":${args.Policy|json},"AccountText":${args.AccountText|json},"EnableChat":${args.EnableChat|json},"EnableCompose":${args.EnableCompose|json},"EnableVision":${args.EnableVision|json},"EnableAccount":${args.EnableAccount|json},"LogLevel":${args.LogLevel|json}}'
     - match: '^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$'
       name: SiriLLM.image
       type: request
@@ -206,7 +222,7 @@ http:
       require-body: true
       max-size: 262144
       timeout: 70
-      argument: '{"Provider":${args.Provider|json},"GrokKey":${args.GrokKey|json},"GrokModel":${args.GrokModel|json},"ClaudeKey":${args.ClaudeKey|json},"ClaudeModel":${args.ClaudeModel|json},"OpenAIKey":${args.OpenAIKey|json},"OpenAIModel":${args.OpenAIModel|json},"GeminiKey":${args.GeminiKey|json},"GeminiModel":${args.GeminiModel|json},"DeepSeekKey":${args.DeepSeekKey|json},"DeepSeekModel":${args.DeepSeekModel|json},"RelayURL":${args.RelayURL|json},"RelayKey":${args.RelayKey|json},"RelayModel":${args.RelayModel|json},"RelayFormat":${args.RelayFormat|json},"WebSearch":${args.WebSearch|json},"ImageProvider":${args.ImageProvider|json},"ImageModel":${args.ImageModel|json},"SystemPrompt":${args.SystemPrompt|json},"ComposePrompt":${args.ComposePrompt|json},"VisionPrompt":${args.VisionPrompt|json},"MaxTokens":${args.MaxTokens|json},"Timeout":${args.Timeout|json},"Policy":${args.Policy|json},"AccountText":${args.AccountText|json},"EnableChat":${args.EnableChat|json},"EnableCompose":${args.EnableCompose|json},"EnableVision":${args.EnableVision|json},"EnableAccount":${args.EnableAccount|json},"LogLevel":${args.LogLevel|json}}'
+      argument: '{"Provider":${args.Provider|json},"GrokKey":${args.GrokKey|json},"GrokModel":${args.GrokModel|json},"ClaudeKey":${args.ClaudeKey|json},"ClaudeModel":${args.ClaudeModel|json},"OpenAIKey":${args.OpenAIKey|json},"OpenAIModel":${args.OpenAIModel|json},"GeminiKey":${args.GeminiKey|json},"GeminiModel":${args.GeminiModel|json},"DeepSeekKey":${args.DeepSeekKey|json},"DeepSeekModel":${args.DeepSeekModel|json},"KimiKey":${args.KimiKey|json},"KimiModel":${args.KimiModel|json},"KimiURL":${args.KimiURL|json},"RelayURL":${args.RelayURL|json},"RelayKey":${args.RelayKey|json},"RelayModel":${args.RelayModel|json},"RelayFormat":${args.RelayFormat|json},"WebSearch":${args.WebSearch|json},"ImageProvider":${args.ImageProvider|json},"ImageModel":${args.ImageModel|json},"SystemPrompt":${args.SystemPrompt|json},"ComposePrompt":${args.ComposePrompt|json},"VisionPrompt":${args.VisionPrompt|json},"MaxTokens":${args.MaxTokens|json},"Timeout":${args.Timeout|json},"Policy":${args.Policy|json},"AccountText":${args.AccountText|json},"EnableChat":${args.EnableChat|json},"EnableCompose":${args.EnableCompose|json},"EnableVision":${args.EnableVision|json},"EnableAccount":${args.EnableAccount|json},"LogLevel":${args.LogLevel|json}}'
 
 tiles:
   - name: SiriLLM.panel
@@ -216,21 +232,21 @@ tiles:
     icon: 'waveform'
     backgroundColor: '#636366'
     url: 'https://oauth2-open.qianwen.com/gateway/oauth/banned'
-    argument: '{"Provider":${args.Provider|json},"GrokKey":${args.GrokKey|json},"GrokModel":${args.GrokModel|json},"ClaudeKey":${args.ClaudeKey|json},"ClaudeModel":${args.ClaudeModel|json},"OpenAIKey":${args.OpenAIKey|json},"OpenAIModel":${args.OpenAIModel|json},"GeminiKey":${args.GeminiKey|json},"GeminiModel":${args.GeminiModel|json},"DeepSeekKey":${args.DeepSeekKey|json},"DeepSeekModel":${args.DeepSeekModel|json},"RelayURL":${args.RelayURL|json},"RelayKey":${args.RelayKey|json},"RelayModel":${args.RelayModel|json},"RelayFormat":${args.RelayFormat|json},"WebSearch":${args.WebSearch|json},"ImageProvider":${args.ImageProvider|json},"ImageModel":${args.ImageModel|json},"SystemPrompt":${args.SystemPrompt|json},"ComposePrompt":${args.ComposePrompt|json},"VisionPrompt":${args.VisionPrompt|json},"MaxTokens":${args.MaxTokens|json},"Timeout":${args.Timeout|json},"Policy":${args.Policy|json},"AccountText":${args.AccountText|json},"EnableChat":${args.EnableChat|json},"EnableCompose":${args.EnableCompose|json},"EnableVision":${args.EnableVision|json},"EnableAccount":${args.EnableAccount|json},"LogLevel":${args.LogLevel|json}}'
+    argument: '{"Provider":${args.Provider|json},"GrokKey":${args.GrokKey|json},"GrokModel":${args.GrokModel|json},"ClaudeKey":${args.ClaudeKey|json},"ClaudeModel":${args.ClaudeModel|json},"OpenAIKey":${args.OpenAIKey|json},"OpenAIModel":${args.OpenAIModel|json},"GeminiKey":${args.GeminiKey|json},"GeminiModel":${args.GeminiModel|json},"DeepSeekKey":${args.DeepSeekKey|json},"DeepSeekModel":${args.DeepSeekModel|json},"KimiKey":${args.KimiKey|json},"KimiModel":${args.KimiModel|json},"KimiURL":${args.KimiURL|json},"RelayURL":${args.RelayURL|json},"RelayKey":${args.RelayKey|json},"RelayModel":${args.RelayModel|json},"RelayFormat":${args.RelayFormat|json},"WebSearch":${args.WebSearch|json},"ImageProvider":${args.ImageProvider|json},"ImageModel":${args.ImageModel|json},"SystemPrompt":${args.SystemPrompt|json},"ComposePrompt":${args.ComposePrompt|json},"VisionPrompt":${args.VisionPrompt|json},"MaxTokens":${args.MaxTokens|json},"Timeout":${args.Timeout|json},"Policy":${args.Policy|json},"AccountText":${args.AccountText|json},"EnableChat":${args.EnableChat|json},"EnableCompose":${args.EnableCompose|json},"EnableVision":${args.EnableVision|json},"EnableAccount":${args.EnableAccount|json},"LogLevel":${args.LogLevel|json}}'
 
 script-providers:
   SiriLLM.request:
-    url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.request.js
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.request.js
     interval: 86400
   SiriLLM.account:
-    url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.account.js
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.account.js
     interval: 86400
   SiriLLM.image:
-    url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.image.js
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.image.js
     interval: 86400
   SiriLLM.web:
-    url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.web.js
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.web.js
     interval: 86400
   SiriLLM.panel:
-    url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.panel.js
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.panel.js
     interval: 86400

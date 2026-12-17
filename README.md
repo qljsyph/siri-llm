@@ -15,12 +15,12 @@
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-> 作者：baby。当前由 [SirilLM/siri-llm](<https://github.com/SirilLM/siri-llm>) 仓库维护。
+> 作者：baby。当前由 [qljsyph/siri-llm](<https://github.com/qljsyph/siri-llm>) 仓库维护，基于原作者的 [SirilLM/siri-llm](<https://github.com/SirilLM/siri-llm>)。
 
 Surge、Loon、Quantumult X、Stash、Shadowrocket 通用：把 Siri 的通用问答和画图改成用你自己的大模型，不需要服务器。
 
 写作工具的「撰写」和视觉智能也一并接管，每一项都能单独开关，关掉的原样交给千问。
-支持 Grok、Claude、GPT、Gemini、DeepSeek，以及 OpenAI 兼容和 Claude 格式的中转，还能添加自己的服务商。
+支持 Grok、Claude、GPT、Gemini、DeepSeek、Kimi，以及 OpenAI 兼容和 Claude 格式的中转，还能添加自己的服务商。
 Responses、Claude 格式和 DeepSeek 可以打开联网搜索，回答附来源卡片。
 
 ## 打开方法
@@ -34,25 +34,25 @@ Responses、Claude 格式和 DeepSeek 可以打开联网搜索，回答附来源
 
 ### Surge/Egern 模块
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.sgmodule
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.sgmodule
 
 ### Loon 插件
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.lpx
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.lpx
 
 ### Quantumult X 远程重写
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.quanx.conf
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.quanx.conf
 
 ### Stash 覆写
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.stoverride
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.stoverride
 
 覆写参数需要 Stash 5.0 及以上。
 
 ### Shadowrocket 模块
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.shadowrocket.sgmodule
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.shadowrocket.sgmodule
 
 脚本用 WebView 引擎，需要 Shadowrocket 2.2.78 及以上。
 

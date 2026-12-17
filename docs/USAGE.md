@@ -4,7 +4,7 @@
 
 Surge、Loon、Quantumult X、Stash、Shadowrocket 通用：把 Siri 的通用问答和画图（原本转给千问）改成用你自己的大模型。**不需要服务器**。
 
-支持 Grok、Claude、GPT、Gemini、DeepSeek，以及任何 OpenAI 兼容或 Claude 格式的中转；还可以在设置面板里添加任意多份[自定义服务商](#自定义服务商)（OpenAI 兼容、OpenAI Responses、Claude 格式、Azure OpenAI，常用服务有模板，不用自己查地址）。密钥和模型名可以在模块参数里填，也可以在手机浏览器里打开的[设置面板](#设置面板)里改和测试；状态看 Surge 面板。脚本基于 [util](https://github.com/NSNanoCat/util)（`fetch` / `done` / `Storage` / `Console` / `time`）。
+支持 Grok、Claude、GPT、Gemini、DeepSeek、Kimi，以及任何 OpenAI 兼容或 Claude 格式的中转；还可以在设置面板里添加任意多份[自定义服务商](#自定义服务商)（OpenAI 兼容、OpenAI Responses、Claude 格式、Azure OpenAI，常用服务有模板，不用自己查地址）。密钥和模型名可以在模块参数里填，也可以在手机浏览器里打开的[设置面板](#设置面板)里改和测试；状态看 Surge 面板。脚本基于 [util](https://github.com/NSNanoCat/util)（`fetch` / `done` / `Storage` / `Console` / `time`）。
 
 ## 工作原理
 
@@ -57,12 +57,13 @@ Surge、Loon、Quantumult X、Stash、Shadowrocket 通用：把 Siri 的通用�
 
 | 参数 | 说明 |
 | --- | --- |
-| `Provider` | 现在用哪一家：`grok` / `claude` / `openai` / `gemini` / `deepseek` / `relay` |
+| `Provider` | 现在用哪一家：`grok` / `claude` / `openai` / `gemini` / `deepseek` / `kimi` / `relay` |
 | `GrokKey`、`GrokModel` | Grok 的密钥和模型名 |
 | `ClaudeKey`、`ClaudeModel` | Claude 的密钥和模型名 |
 | `OpenAIKey`、`OpenAIModel` | GPT 的密钥和模型名 |
 | `GeminiKey`、`GeminiModel` | Gemini 的密钥和模型名 |
 | `DeepSeekKey`、`DeepSeekModel` | DeepSeek 的密钥和模型名 |
+| `KimiKey`、`KimiModel`、`KimiURL` | Kimi API 密钥、模型名和接口地址；默认 `kimi-k3`、`https://api.moonshot.cn/v1` |
 | `RelayURL`、`RelayKey`、`RelayModel`、`RelayFormat` | 普通中转：地址、密钥、模型名、格式（`openai`、`responses` 或 `anthropic`） |
 | `WebSearch` | 联网搜索：默认 `0`（关闭），填 `1` 打开。支持 Responses 格式、Claude 格式（含中转与自定义服务商）以及 DeepSeek 的 `deepseek-flash`，见[联网搜索](#联网搜索) |
 | `ImageProvider`、`ImageModel` | 用哪一家画图（`grok` / `openai` / `gemini` / `relay`，留空表示不画图）和模型名 |
@@ -77,6 +78,7 @@ Surge、Loon、Quantumult X、Stash、Shadowrocket 通用：把 Siri 的通用�
 | `LogLevel` | 日志等级，默认 `WARN` |
 
 - **密钥必须是开发者平台的 API 密钥。** Claude、ChatGPT 的网页版订阅登录不能用。
+- **Kimi 用 Kimi API 开放平台的 API Key。** Kimi 会员订阅或 Kimi Code 的密钥不能替代；API 地址和密钥需要属于同一区域。`KimiURL` 默认是中国大陆地址，可以按账号所在区域改成官方提供的地址。
 - 模型名默认值只是参考，请改成你的账号能用的名称。
 - 三家内置预设会在对话请求里固定带一个参数：Grok 的 `grok-4.3` 到 `grok-4.7` 带 `reasoning_effort: "low"`（默认强度要等十几秒甚至更久）；DeepSeek 带 `thinking: {"type": "disabled"}`（默认开思考，而带工具的请求要回传全部历史思考内容，否则报 400；关掉和原来的 `deepseek-chat` 一样）；GPT 用默认的 `gpt-6-luna` 时带 `reasoning_effort: "none"`（Chat Completions 里 GPT-6 系列只有这样才能带工具）。想自己控制参数，用自定义服务商的「额外请求体参数」。
 - 模块参数里的文本不要出现英文双引号。`& = % +` 等字符可以放心用。（在设置面板里写系统提示词没有这个限制。）
@@ -84,14 +86,13 @@ Surge、Loon、Quantumult X、Stash、Shadowrocket 通用：把 Siri 的通用�
 - 中转如果是自己搭的、不需要密钥，`RelayKey` 可以留空。
 - 内置的几家以外，想用别的服务，或者同时用好几个中转，在设置面板里添加[自定义服务商](#自定义服务商)。它们只存在面板里，没有对应的模块参数。
 
-### 官方没有预设的服务商：用 `relay`
+### OpenAI 兼容的其他服务商：用 `relay`
 
 下面这些都是 OpenAI 兼容接口，`Provider` 填 `relay`，地址和模型名按各家文档填（地址以官方文档为准）：
 
 | 服务商 | 常见地址 |
 | --- | --- |
 | 通义千问 | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
-| Kimi | `https://api.moonshot.cn/v1` |
 | 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` |
 | OpenRouter | `https://openrouter.ai/api/v1` |
 | Groq | `https://api.groq.com/openai/v1` |

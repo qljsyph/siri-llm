@@ -4,7 +4,7 @@
 
 For Surge, Loon, Quantumult X, Stash, and Shadowrocket: replace Siri's general Q&A and image generation (normally sent to Qwen) with your own LLM. **No server required.**
 
-Supports Grok, Claude, GPT, Gemini, DeepSeek, and any OpenAI-compatible or Claude-format relay. You can also add any number of [custom providers](#custom-providers) in the settings panel (OpenAI-compatible, OpenAI Responses, Claude format, Azure OpenAI; common services include templates, so you do not need to look up endpoints). API keys and model names can be set in module arguments, or changed and tested in the [settings panel](#settings-panel) opened in a mobile browser; check the Surge panel for status. The script is based on [util](https://github.com/NSNanoCat/util) (`fetch` / `done` / `Storage` / `Console` / `time`).
+Supports Grok, Claude, GPT, Gemini, DeepSeek, Kimi, and any OpenAI-compatible or Claude-format relay. You can also add any number of [custom providers](#custom-providers) in the settings panel (OpenAI-compatible, OpenAI Responses, Claude format, Azure OpenAI; common services include templates, so you do not need to look up endpoints). API keys and model names can be set in module arguments, or changed and tested in the [settings panel](#settings-panel) opened in a mobile browser; check the Surge panel for status. The script is based on [util](https://github.com/NSNanoCat/util) (`fetch` / `done` / `Storage` / `Console` / `time`).
 
 ## How It Works
 
@@ -57,12 +57,13 @@ These arguments can also be changed in the [settings panel](#settings-panel); it
 
 | Argument | Description |
 | --- | --- |
-| `Provider` | Which provider to use: `grok` / `claude` / `openai` / `gemini` / `deepseek` / `relay` |
+| `Provider` | Which provider to use: `grok` / `claude` / `openai` / `gemini` / `deepseek` / `kimi` / `relay` |
 | `GrokKey`, `GrokModel` | Grok API key and model name |
 | `ClaudeKey`, `ClaudeModel` | Claude API key and model name |
 | `OpenAIKey`, `OpenAIModel` | GPT API key and model name |
 | `GeminiKey`, `GeminiModel` | Gemini API key and model name |
 | `DeepSeekKey`, `DeepSeekModel` | DeepSeek API key and model name |
+| `KimiKey`, `KimiModel`, `KimiURL` | Kimi API key, model name, and endpoint; defaults to `kimi-k3` and `https://api.moonshot.cn/v1` |
 | `RelayURL`, `RelayKey`, `RelayModel`, `RelayFormat` | General relay: URL, key, model name, and format (`openai`, `responses`, or `anthropic`) |
 | `WebSearch` | Web search: `0` (off) by default; set to `1` to enable. Supports Responses format, Claude format (including relays and custom providers), and DeepSeek's `deepseek-flash`; see [Web Search](#web-search) |
 | `ImageProvider`, `ImageModel` | Image provider (`grok` / `openai` / `gemini` / `relay`; leave empty to disable image generation) and model name |
@@ -77,6 +78,7 @@ These arguments can also be changed in the [settings panel](#settings-panel); it
 | `LogLevel` | Log level, default `WARN` |
 
 - **The API key must be a developer-platform API key.** Web subscription logins for Claude or ChatGPT do not work.
+- **Kimi requires an API key from the Kimi API Open Platform.** Kimi Membership and Kimi Code credentials are separate; the API key and endpoint must belong to the same region. `KimiURL` defaults to the mainland China endpoint and can be changed to the endpoint for your account's region.
 - Default model names are only references; change them to names your account can use.
 - The three built-in presets always add one parameter to conversation requests: Grok `grok-4.3` through `grok-4.7` get `reasoning_effort: "low"` (the default strength takes ten-plus seconds or longer); DeepSeek gets `thinking: {"type": "disabled"}` (thinking is on by default, and requests with tools must return all historical thinking content or they get a 400; turning it off behaves like the original `deepseek-chat`); GPT with the default `gpt-6-luna` gets `reasoning_effort: "none"` (in Chat Completions, this is the only way GPT-6 models can use tools). To control parameters yourself, use a custom provider's "Extra request body arguments".
 - Do not use English double quotes in module argument text. Characters such as `& = % +` are safe. (Writing system prompts in the settings panel has no such restriction.)
@@ -84,14 +86,13 @@ These arguments can also be changed in the [settings panel](#settings-panel); it
 - If the relay is self-hosted and does not need a key, `RelayKey` can be empty.
 - To use services beyond the built-ins, or several relays at once, add [custom providers](#custom-providers) in the settings panel. They exist only in the panel and have no corresponding module arguments.
 
-### Providers Not Preset by the Module: Use `relay`
+### Other OpenAI-Compatible Providers: Use `relay`
 
 These are all OpenAI-compatible APIs. Set `Provider` to `relay`, and fill in the URL and model name according to each provider's documentation (official docs take precedence):
 
 | Provider | Common endpoint |
 | --- | --- |
 | Qwen (DashScope) | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
-| Kimi | `https://api.moonshot.cn/v1` |
 | Zhipu GLM | `https://open.bigmodel.cn/api/paas/v4` |
 | OpenRouter | `https://openrouter.ai/api/v1` |
 | Groq | `https://api.groq.com/openai/v1` |

@@ -15,12 +15,12 @@
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-> Author: baby. Currently maintained by [SirilLM/siri-llm](<https://github.com/SirilLM/siri-llm>).
+> Original author: baby. This fork is maintained at [qljsyph/siri-llm](<https://github.com/qljsyph/siri-llm>) and is based on [SirilLM/siri-llm](<https://github.com/SirilLM/siri-llm>).
 
 Works with Surge, Loon, Quantumult X, Stash, and Shadowrocket: replace Siri's general Q&A and image generation with your own LLM—no server needed.
 
 The "Compose" feature in Writing Tools and Visual Intelligence are also covered. Each feature can be toggled separately; when disabled, it falls back to Qwen as before.
-Supports Grok, Claude, GPT, Gemini, DeepSeek, plus OpenAI-compatible and Claude-format relays, and you can add custom providers.
+Supports Grok, Claude, GPT, Gemini, DeepSeek, Kimi, plus OpenAI-compatible and Claude-format relays, and you can add custom providers.
 Responses, Claude formats, and DeepSeek can enable web search, with source cards attached to answers.
 
 ## Opening the Settings Panel
@@ -34,25 +34,25 @@ Enable MITM and trust the certificate first, then install for your tool.
 
 ### Surge/Egern Module
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.sgmodule
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.sgmodule
 
 ### Loon Plugin
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.lpx
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.lpx
 
 ### Quantumult X Remote Rewrite
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.quanx.conf
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.quanx.conf
 
 ### Stash Override
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.stoverride
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.stoverride
 
 Override arguments require Stash 5.0 or later.
 
 ### Shadowrocket Module
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.shadowrocket.sgmodule
+https://raw.githubusercontent.com/qljsyph/siri-llm/main/Siri.LLM.shadowrocket.sgmodule
 
 Scripts use the WebView engine, requiring Shadowrocket 2.2.78 or later.
 

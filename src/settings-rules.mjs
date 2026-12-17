@@ -99,6 +99,12 @@ const RULES = {
 		if (text === "openai" || text === "responses") return ok(text);
 		return ["anthropic", "claude"].includes(text) ? ok("anthropic") : fail("接口格式只能选 OpenAI、Responses 或 Claude。");
 	},
+	KimiURL: raw => {
+		const line = singleLine(raw, "Kimi 接口地址", LIMIT.url);
+		if (line.error || !line.value) return line;
+		const url = normalizeRelayURL(line.value);
+		return url && !/\s/.test(url) ? ok(url) : fail("Kimi 接口地址要以 http:// 或 https:// 开头。");
+	},
 	ImageProvider: raw => {
 		if (!raw.trim()) return ok("");
 		const name = resolveProviderName(raw);

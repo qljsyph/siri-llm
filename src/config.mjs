@@ -183,6 +183,10 @@ function resolveBuiltin(name, text) {
 		if (!["openai", "responses", "anthropic", "claude"].includes(raw)) return failed(`RelayFormat 只能填 openai、responses 或 anthropic，现在是「${raw}」。`);
 		format = raw === "claude" ? "anthropic" : raw;
 	}
+	if (name === "kimi") {
+		baseURL = normalizeRelayURL(text("KimiURL") || preset.baseURL);
+		if (!baseURL) return failed("Kimi 接口地址（KimiURL）无效，请填完整的 http:// 或 https:// 地址。");
+	}
 	if (!model) return failed(`${preset.label} 的模型名称（${preset.arg}Model）没填。`);
 	// 自己部署的中转可能不需要密钥，只有官方服务商必须填
 	if (!key && name !== "relay") return failed(`${preset.label} 的密钥（${preset.arg}Key）没填。`);

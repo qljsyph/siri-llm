@@ -89,6 +89,7 @@ test("resolveConfig：每家官方服务商的接口、格式、默认模型、�
 		openai: ["openai", "https://api.openai.com/v1", "gpt-6-luna", true],
 		gemini: ["openai", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-3.5-flash-lite", true],
 		deepseek: ["openai", "https://api.deepseek.com/v1", "deepseek-flash", true],
+		kimi: ["openai", "https://api.moonshot.cn/v1", "kimi-k3", true],
 	};
 	const keys = { claude: "ClaudeKey", openai: "OpenAIKey", gemini: "GeminiKey", deepseek: "DeepSeekKey" };
 	for (const [provider, [format, baseURL, model, vision]] of Object.entries(table)) {
@@ -167,7 +168,7 @@ test("resolveConfig：Provider 填错时给出可选项；密钥前面多写的 
 	const bad = resolveConfig({ Provider: "bard" });
 	assert.equal(bad.ok, false);
 	assert.match(bad.error, /bard/);
-	assert.match(bad.error, /grok、claude、openai、gemini、deepseek、relay/);
+	assert.match(bad.error, /grok、claude、openai、gemini、deepseek、kimi、relay/);
 	assert.equal(resolveConfig({ GrokKey: "Bearer xai-1" }).key, "xai-1");
 });
 
