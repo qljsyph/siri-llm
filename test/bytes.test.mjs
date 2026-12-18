@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { base64ToBytes, bytesToBase64, describeImage, randomHex, utf8Length } from "../src/bytes.mjs";
+import { base64ToBytes, bytesToBase64, describeImage, randomHex, utf8Bytes, utf8Length } from "../src/bytes.mjs";
 import { fakeJpeg, fakePng, fakeWebp } from "./helpers.mjs";
 
 test("base64：各种长度（含补位、跨 3000 字节分段）的编码与 Node 的 Buffer 一致，且能还原", () => {
@@ -56,5 +56,11 @@ test("randomHex：长度和字符集", () => {
 test("utf8Length：ASCII、中文、emoji 和混合文本的字节数与 Buffer 一致", () => {
 	for (const text of ["", "abc", "你好，世界", "🙂", "a你🙂z", "é", "{\"role\":\"user\",\"content\":\"只回复：pong\"}"]) {
 		assert.equal(utf8Length(text), Buffer.byteLength(text, "utf8"), text);
+	}
+});
+
+test("utf8Bytes：编码结果与 Buffer 的 UTF-8 字节完全一致", () => {
+	for (const text of ["", "abc", "你好，世界", "🙂", "a你🙂z", "é", "{\"role\":\"user\",\"content\":\"只回复：pong\"}"]) {
+		assert.deepEqual([...utf8Bytes(text)], [...Buffer.from(text, "utf8")], text);
 	}
 });

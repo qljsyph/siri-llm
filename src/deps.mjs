@@ -1,7 +1,7 @@
 import { $app } from "@nsnanocat/util/lib/app.mjs";
 import { Storage as BaseStorage } from "@nsnanocat/util/polyfill/Storage.mjs";
 import { fetch as baseFetch } from "@nsnanocat/util/polyfill/fetch.mjs";
-import { utf8Length } from "./bytes.mjs";
+import { utf8Bytes, utf8Length } from "./bytes.mjs";
 
 /**
  * 统一从 util（@nsnanocat/util）取用工具，业务代码不直接写 util 的深层路径。
@@ -44,7 +44,8 @@ export function stashRequest(request) {
 	}
 	if (policy) clean["X-Stash-Selected-Proxy"] = encodeURI(policy);
 	const resource = { url, method, headers: clean, timeout: Math.max(1, Number.parseInt(timeout, 10) || 5) };
-	if (body !== undefined && body !== null) resource.body = body;
+	// Stash 对字符串体固定用 chunked，即使写了 Content-Length 也不会发；传 Uint8Array 才按固定长度发
+	if (body !== undefined && body !== null) resource.body = typeof body === "string" ? utf8Bytes(body) : body;
 	if (binaryMode) resource["binary-mode"] = true;
 	return { resource, method: method.toLowerCase() };
 }
