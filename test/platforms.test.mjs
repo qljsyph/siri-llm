@@ -196,7 +196,7 @@ test("Stash http：mitm 主机和 Surge 一致；script 每项的键和顺序同
 test("Stash：script-providers 里有每个脚本和磁贴用到的名字，地址是脚本文件；磁贴的写法对照官方文档，点一下打开设置面板", () => {
 	const all = lines(files.Stash);
 	const providers = block(files.Stash, "script-providers");
-	const expected = [...HOOKS, "panel"].flatMap(name => [`  SiriLLM.${name}:`, `    url: ${BASE}/SiriLLM.${name}.js`, "    interval: 86400"]);
+	const expected = [...HOOKS, "panel"].flatMap(name => [`  SiriLLM.${name}:`, `    url: ${BASE}/SiriLLM.${name}.js?v=1.2.3-20261105031200`, "    interval: 86400"]);
 	assert.deepEqual(providers, expected);
 	const declared = new Set(providers.filter(line => /^ {2}\S/.test(line)).map(line => line.trim().slice(0, -1)));
 	for (const item of stashScripts()) assert.ok(declared.has(item.name), `${item.name} 要在 script-providers 里`);

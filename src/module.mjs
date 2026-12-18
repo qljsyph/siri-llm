@@ -166,6 +166,9 @@ const stashJson = names => yamlText(`{${names.map(name => `"${name}":\${args.${n
  */
 export function renderStash({ version, date, scriptBase = "" }) {
 	const at = scriptUrl(scriptBase);
+	// Stash 按 script-providers 的 URL 缓存脚本 86400 秒；每次构建换一个版本参数，更新覆写后就会重新下载
+	const cacheTag = `${version}-${date.replace(/\D/g, "")}`;
+	const scriptAt = scriptBase ? name => `${at(name)}?v=${encodeURIComponent(cacheTag)}` : at;
 	const icon = iconUrl(scriptBase);
 	const names = ARGUMENTS.map(({ name }) => name);
 	const scripts = HOOKS.flatMap(({ name, pattern, body, binary, timeout, logOnly }) => [
@@ -177,7 +180,7 @@ export function renderStash({ version, date, scriptBase = "" }) {
 		`      timeout: ${timeout}`,
 		`      argument: ${stashJson(logOnly ? ["LogLevel"] : names)}`,
 	]);
-	const providers = [...HOOKS.map(({ name }) => name), "panel"].flatMap(name => [`  SiriLLM.${name}:`, `    url: ${at(name)}`, "    interval: 86400"]);
+	const providers = [...HOOKS.map(({ name }) => name), "panel"].flatMap(name => [`  SiriLLM.${name}:`, `    url: ${scriptAt(name)}`, "    interval: 86400"]);
 	return [
 		`name: ${yamlText(NAME)}`,
 		`desc: ${yamlText(`${WHAT}${MODELS}密钥和模型名可以在覆写参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。状态看首页的磁贴。`)}`,
