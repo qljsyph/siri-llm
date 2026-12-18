@@ -189,6 +189,18 @@ test("Stash：恢复设置写成空串（没有删除接口），读取仍然正
 	assert.equal(state.values.Timeout, "60");
 });
 
+test("Stash：有请求体时显式带 Content-Length（按 UTF-8 字节数），不让网关只收到 chunked", async t => {
+	const up = await startUpstream((_, res) => reply(res, openaiReply("pong")));
+	t.after(() => up.close());
+	const stash = createStash();
+	saveSettings(stash, relaySettings(up));
+	await run(stash, "SiriLLM.request.js", { body: ask });
+	const call = stash.calls.find(item => /^post$/i.test(item.method) && item.url === `${up.url}/v1/chat/completions`);
+	assert.ok(call, "请求已经发出");
+	assert.equal(call.headers["Content-Length"], String(Buffer.byteLength(call.body, "utf8")));
+	assert.notEqual(call.headers["Content-Length"], String(call.body.length), "中文按字节算，不能按字符数算");
+});
+
 test("Stash：配置没填好时提示去覆写参数或设置面板补；本地响应还是 { response }", async () => {
 	const stash = createStash();
 	const out = await run(stash, "SiriLLM.request.js", { body: ask });

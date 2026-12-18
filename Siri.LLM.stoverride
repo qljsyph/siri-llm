@@ -236,17 +236,17 @@ tiles:
 
 script-providers:
   SiriLLM.request:
-    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.request.js?v=1.7.0-20261218195404
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.request.js?v=1.7.0-20261218200545
     interval: 86400
   SiriLLM.account:
-    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.account.js?v=1.7.0-20261218195404
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.account.js?v=1.7.0-20261218200545
     interval: 86400
   SiriLLM.image:
-    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.image.js?v=1.7.0-20261218195404
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.image.js?v=1.7.0-20261218200545
     interval: 86400
   SiriLLM.web:
-    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.web.js?v=1.7.0-20261218195404
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.web.js?v=1.7.0-20261218200545
     interval: 86400
   SiriLLM.panel:
-    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.panel.js?v=1.7.0-20261218195404
+    url: https://raw.githubusercontent.com/qljsyph/siri-llm/main/dist/SiriLLM.panel.js?v=1.7.0-20261218200545
     interval: 86400

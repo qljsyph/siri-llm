@@ -12,6 +12,26 @@ const LOOKUP = (() => {
 	return table;
 })();
 
+/**
+ * 字符串按 UTF-8 编码后占多少字节。Stash 的 $httpClient 收到字符串请求体时会用 chunked 传输，
+ * 老式 Python 网关不认；显式给出 Content-Length 时需要准确的字节数，不能直接用字符串 length。
+ * @param {string} text 任意字符串（可能含中文、emoji）
+ * @returns {number} UTF-8 字节数
+ */
+export function utf8Length(text) {
+	let bytes = 0;
+	for (let i = 0; i < text.length; i++) {
+		const code = text.charCodeAt(i);
+		if (code < 0x80) bytes += 1;
+		else if (code < 0x800) bytes += 2;
+		else if (code >= 0xd800 && code <= 0xdbff && i + 1 < text.length) {
+			bytes += 4;
+			i += 1;
+		} else bytes += 3;
+	}
+	return bytes;
+}
+
 /** 一个字符的 6 位数值；不是 base64 字符（含非 ASCII）时是 255 */
 const sextet = code => (code < 128 ? LOOKUP[code] : 255);
 
