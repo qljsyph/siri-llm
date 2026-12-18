@@ -4,7 +4,7 @@ author: 'baby'
 homepage: 'https://github.com/qljsyph/siri-llm'
 icon: 'https://raw.githubusercontent.com/qljsyph/siri-llm/main/icons/siri-llm.png'
 category: 'AI'
-date: '2026-12-17'
+date: '2026-12-18'
 version: '1.7.0'
 arguments-version: 1
 arguments:

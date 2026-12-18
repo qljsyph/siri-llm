@@ -455,5 +455,23 @@ export async function callModel(cfg, messages, { maxTokens, timeout = cfg.timeou
 	} catch (error) {
 		throw new UpstreamError(`连不上模型服务：${failureText(error)}`);
 	}
-	return parseResponse(response.status, typeof response.body === "string" ? response.body : "", headerOf(response.headers, "content-type"));
+	const body = typeof response.body === "string" ? response.body : "";
+	const contentType = headerOf(response.headers, "content-type");
+	try {
+		return parseResponse(response.status, body, contentType);
+	} catch (error) {
+		// 非 2xx 且响应体为空时，补上排查信息；不输出密钥和请求体。
+		if (!(error instanceof UpstreamError) || error.status === undefined || body.trim()) throw error;
+		const server = headerOf(response.headers, "server");
+		const requestId = headerOf(response.headers, "x-request-id") || headerOf(response.headers, "request-id");
+		const details = [
+			`请求 POST ${request.url}`,
+			`模型 ${cfg.model}`,
+			`Content-Type ${contentType || "无"}`,
+			`Server ${server || "无"}`,
+			...(requestId ? [`Request-Id ${requestId}`] : []),
+			...(cfg.policy ? [`Policy ${cfg.policy}`] : []),
+		];
+		throw new UpstreamError(`${error.message}（${details.join("；")}）`, error.status);
+	}
 }

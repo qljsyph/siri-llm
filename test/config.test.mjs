@@ -91,7 +91,7 @@ test("resolveConfig：每家官方服务商的接口、格式、默认模型、�
 		deepseek: ["openai", "https://api.deepseek.com/v1", "deepseek-flash", true],
 		kimi: ["openai", "https://api.moonshot.cn/v1", "kimi-k3", true],
 	};
-	const keys = { claude: "ClaudeKey", openai: "OpenAIKey", gemini: "GeminiKey", deepseek: "DeepSeekKey" };
+	const keys = { claude: "ClaudeKey", openai: "OpenAIKey", gemini: "GeminiKey", deepseek: "DeepSeekKey", kimi: "KimiKey" };
 	for (const [provider, [format, baseURL, model, vision]] of Object.entries(table)) {
 		const cfg = resolveConfig({ Provider: provider, [keys[provider]]: "k" });
 		assert.deepEqual([cfg.ok, cfg.format, cfg.baseURL, cfg.model, cfg.vision], [true, format, baseURL, model, vision], provider);

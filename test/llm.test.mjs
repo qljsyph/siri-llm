@@ -192,6 +192,26 @@ test("callModel：超时 / 连不上 / 上游出错都抛出中文信息", async
 	await assert.rejects(callModel(relay({ RelayURL: `${bad.url}/v1` }), [text("x")]), error => error instanceof UpstreamError && error.status === 401 && /上游返回 401：密钥无效/.test(error.message));
 });
 
+test("callModel：非 2xx 且响应体为空时，错误里带请求地址、模型、Policy 和响应头（不含密钥）", async t => {
+	stubHttp(t, "post", (_, callback) =>
+		callback(null, { status: 400, headers: { "Content-Type": "text/plain", Server: "company-gateway", "X-Request-Id": "req-123" } }, ""),
+	);
+	const cfg = relay({ RelayURL: "http://10.0.0.8:50000/v1", RelayKey: "secret-key", Policy: "DIRECT" });
+	await assert.rejects(callModel(cfg, [text("x")]), error => {
+		assert.ok(error instanceof UpstreamError);
+		assert.equal(error.status, 400);
+		assert.match(error.message, /^上游返回 400：（没有内容）（/);
+		assert.match(error.message, /请求 POST http:\/\/10\.0\.0\.8:50000\/v1\/chat\/completions/);
+		assert.match(error.message, /模型 m-1/);
+		assert.match(error.message, /Content-Type text\/plain/);
+		assert.match(error.message, /Server company-gateway/);
+		assert.match(error.message, /Request-Id req-123/);
+		assert.match(error.message, /Policy DIRECT/);
+		assert.ok(!error.message.includes("secret-key"));
+		return true;
+	});
+});
+
 test("callModel：系统提示词最后会附上手机上的当前时间（OpenAI 和 Claude 两种格式、自定义提示词都一样）", async t => {
 	const up = await startUpstream((req, res) => reply(res, req.url.endsWith("/messages") ? { type: "message", content: [{ type: "text", text: "ok" }] } : { choices: [{ message: { content: "ok" } }] }));
 	t.after(() => up.close());
